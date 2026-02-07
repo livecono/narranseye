@@ -1,0 +1,17 @@
+ssd_firmware:
+  conventions: |
+    - This project uses custom memory allocators, not standard new/delete
+    - NAND page size is 16KB, block size varies by generation
+    - FTL mapping table is maintained in SRAM, flushed to NAND periodically
+    - Interrupt handlers must be kept minimal; defer work to task queues
+    - Register access uses volatile pointers with specific alignment requirements
+    - Error codes follow project-specific enum conventions (not std::error_code)
+
+  common_pitfalls: |
+    - Forgetting to invalidate FTL cache after mapping update
+    - Not handling NAND program failure (should trigger retry or remap)
+    - Race conditions between host command processing and garbage collection
+    - Buffer overflow when parsing host commands with variable-length payloads
+    - Incorrect wear leveling due to stale block erase count
+    - Missing memory barriers around shared data between ISR and task context
+    - Double-free of NAND page buffers in error recovery paths

@@ -1,0 +1,37 @@
+pipeline:
+  stages:
+    - name: quick_scan
+      type: single
+      agent:
+        name: quick_scanner
+        model: "fast-model-id"
+        prompt_template: "quick_scan.j2"
+        max_files_per_call: 10
+
+    - name: deep_review
+      type: parallel
+      agents:
+        - name: bug_detector
+          model: "powerful-model-id"
+          prompt_template: "bug_detection.j2"
+          enabled: true
+        - name: memory_safety
+          model: "powerful-model-id"
+          prompt_template: "memory_safety.j2"
+          enabled: true
+        - name: concurrency
+          model: "powerful-model-id"
+          prompt_template: "concurrency.j2"
+          enabled: true
+        - name: ssd_domain
+          model: "ssd-specialized-model"
+          prompt_template: "ssd_domain.j2"
+          enabled: true
+      file_filter: "high_risk_only"
+
+    - name: synthesis
+      type: single
+      agent:
+        name: synthesizer
+        model: "powerful-model-id"
+        prompt_template: "synthesis.j2"

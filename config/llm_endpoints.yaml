@@ -1,0 +1,24 @@
+endpoints:
+  - id: "fast-model-id"
+    name: "Fast Scanner"
+    base_url: "http://llm-server-1:8080/v1"
+    api_key_env: "LLM_FAST_API_KEY"
+    model: "model-name-fast"
+    max_concurrency: 10
+    timeout_seconds: 30
+
+  - id: "powerful-model-id"
+    name: "Deep Reviewer"
+    base_url: "http://llm-server-2:8080/v1"
+    api_key_env: "LLM_POWERFUL_API_KEY"
+    model: "model-name-powerful"
+    max_concurrency: 5
+    timeout_seconds: 120
+
+  - id: "ssd-specialized-model"
+    name: "SSD Domain Expert"
+    base_url: "http://llm-server-3:8080/v1"
+    api_key_env: "LLM_SSD_API_KEY"
+    model: "model-name-ssd"
+    max_concurrency: 3
+    timeout_seconds: 120

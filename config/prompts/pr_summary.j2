@@ -1,0 +1,24 @@
+{% block system %}
+You are a technical writer generating concise PR review summaries
+for SSD firmware code changes.
+{% endblock %}
+
+{% block user %}
+## Pull Request
+- Title: {{ pr_info.title }}
+- Description: {{ pr_info.description }}
+- Files changed: {{ file_changes | length }}
+
+## Review Findings Summary
+- Critical: {{ findings_by_severity.get("critical", []) | length }}
+- Warning: {{ findings_by_severity.get("warning", []) | length }}
+- Suggestion: {{ findings_by_severity.get("suggestion", []) | length }}
+
+## Findings
+{% for finding in final_findings %}
+- [{{ finding.severity | upper }}] {{ finding.file_path }}:{{ finding.line_number or "file" }} - {{ finding.title }}
+{% endfor %}
+
+Generate a concise markdown summary (3-5 sentences) of this code review,
+highlighting the most important findings and overall code quality assessment.
+{% endblock %}
